@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตัวช่วยอ่านข้อมูลยา (ต้นแบบ WebAR)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="senior">
+<main>
+  <h1>💊 ตัวช่วยอ่านข้อมูลยา</h1>
+
+  <div class="segment" role="group" aria-label="เลือกโหมด">
+    <button id="btnSenior" aria-pressed="true"><span class="ico" aria-hidden="true">👵</span>โหมดผู้สูงอายุ</button>
+    <button id="btnCare" aria-pressed="false"><span class="ico" aria-hidden="true">🧑‍⚕️</span>โหมดผู้ดูแล</button>
+  </div>
+
+  <p class="safety"><span aria-hidden="true">⚠️</span><span>ข้อมูลนี้เป็นต้นแบบเพื่อการศึกษาและอำนวยความสะดวกเบื้องต้น ไม่ใช่การวินิจฉัยหรือคำสั่งจ่ายยาแทนแพทย์/เภสัชกร</span></p>
+
+  <h2>📷 สแกนซองยา</h2>
+  <div id="modeScan" class="segment" role="group" aria-label="เลือกวิธีสแกน">
+    <button id="btnDemo" aria-pressed="true"><span class="ico" aria-hidden="true">🧪</span>จำลอง (Demo)</button>
+    <button id="btnCamera" aria-pressed="false"><span class="ico" aria-hidden="true">📷</span>สแกน QR จริง</button>
+  </div>
+
+  <!-- [จุดเชื่อมกล้องจริง #1] กล้อง QR แสดงใน #reader
+       MindAR: ใส่ <a-scene mindar-image="imageTargetSrc: targets.mind"> ตรงนี้
+       หมายเหตุ: กล้องต้องเปิดเว็บผ่าน https หรือ localhost -->
+  <div id="scanner"><div id="scanText" role="status">กดปุ่มด้านล่าง เพื่อจำลองการสแกน</div></div>
+  <div id="reader"></div>
+  <p id="cameraError" class="alert" role="alert"></p>
+  <button id="btnRescan" class="primary" hidden>📷 สแกนอีกครั้ง</button>
+  <div id="scanButtons" class="stack"></div>
+
+  <h2>🔎 ค้นหายา (ถ้าสแกนไม่ได้)</h2>
+  <div class="panel">
+    <label class="field" for="search" style="margin-top:0">พิมพ์ชื่อยาหรืออาการ</label>
+    <input type="search" id="search" autocomplete="off" placeholder="เช่น ไข้ แพ้ กรด">
+    <div class="stack" style="margin-top:12px"><button id="btnAll" type="button">ดูรายชื่อยาทั้งหมด</button></div>
+    <div id="searchResults" class="stack" style="margin-top:12px"></div>
+  </div>
+  <p id="dataError" class="alert" role="alert"></p>
+
+  <section id="result" aria-live="polite"></section>
+
+  <section id="voice" hidden>
+    <div class="row">
+      <button id="btnSpeak" class="primary">🔊 ฟังเสียงอ่าน</button>
+      <button id="btnStop" class="stop">⏹ หยุด</button>
+    </div>
+    <div class="row" role="group" aria-label="ความเร็วเสียง">
+      <button data-rate="0.7" aria-pressed="true">🐢 ช้า</button>
+      <button data-rate="1" aria-pressed="false">🚶 ปกติ</button>
+    </div>
+    <p id="voiceMsg" role="status"></p>
+  </section>
+
+  <h2>🕒 บันทึกยาตามอาการล่าสุด</h2>
+  <p class="note">ก่อนกินยาแก้ปวด/ลดไข้ ดูเวลาที่กินครั้งก่อน ระบบรู้เฉพาะที่กดบันทึกในเครื่องนี้</p>
+  <div id="doseLog"></div>
+  <p id="doseMsg" role="status" class="note"></p>
+
+  <h2>✅ กินยาวันนี้</h2>
+  <p id="today"></p>
+  <div id="checklist" class="stack"></div>
+  <p id="progress" role="status"></p>
+  <button id="btnReset" class="caregiver-only stop">ล้างเครื่องหมายของวันนี้</button>
+
+  <section class="caregiver-only">
+    <h2>➕ เพิ่มรายการยาใหม่ (ผู้ดูแล)</h2>
+    <details class="panel">
+      <summary>เปิดแบบฟอร์มเพิ่มยา</summary>
+      <p class="note">กรอกตามฉลากยาหรือคำสั่งเภสัชกรเท่านั้น ข้อมูลเก็บในเครื่องนี้</p>
+      <form id="medForm">
+        <label class="field">ชื่อยาและความแรง *<input type="text" name="name" required maxlength="80"></label>
+        <label class="field">สรรพคุณสั้น ๆ *<input type="text" name="use" required maxlength="80"></label>
+        <label class="field">กินครั้งละเท่าไร *<input type="text" name="dose" required maxlength="100"></label>
+        <label class="field">ก่อนหรือหลังอาหาร
+          <select name="meal"><option>กินหลังอาหาร</option><option>กินก่อนอาหาร</option><option>กินพร้อมอาหาร</option><option>กินก่อนหรือหลังอาหารก็ได้</option></select></label>
+        <label class="opt"><input type="checkbox" name="asNeeded">กินเฉพาะเมื่อมีอาการ</label>
+        <fieldset id="timeFields"><legend>เวลากินประจำ</legend>
+          <label class="opt"><input type="checkbox" name="times" value="morning">เช้า</label>
+          <label class="opt"><input type="checkbox" name="times" value="noon">กลางวัน</label>
+          <label class="opt"><input type="checkbox" name="times" value="evening">เย็น</label>
+          <label class="opt"><input type="checkbox" name="times" value="bed">ก่อนนอน</label>
+        </fieldset>
+        <label class="opt"><input type="checkbox" name="para">มีพาราเซตามอลผสมอยู่</label>
+        <div id="gapFields" hidden>
+          <label class="field">ต้องห่างกันอย่างน้อย (ชั่วโมง)<input type="number" name="gap" min="1" max="72" step="1"></label>
+          <label class="field">ไม่เกินกี่ครั้งใน 24 ชั่วโมง<input type="number" name="max" min="1" max="12" step="1"></label>
+        </div>
+        <label class="field">คำเตือนหลัก *<textarea name="warning" required maxlength="250"></textarea></label>
+        <label class="field">ข้อมูลเพิ่มสำหรับผู้ดูแล<textarea name="caregiver" maxlength="300"></textarea></label>
+        <p id="formError" class="alert" role="alert"></p>
+        <div class="stack"><button type="submit" class="primary">บันทึกยาใหม่</button></div>
+      </form>
+    </details>
+    <button id="btnDefaults" class="stop">รีเซ็ตรายการยาเป็นค่าเริ่มต้น</button>
+  </section>
+
+  <footer>
+    <p><b>ตัวช่วยอ่านข้อมูลยาสำหรับผู้สูงอายุด้วยเทคโนโลยีความจริงเสริม (WebAR)</b></p>
+    <p>รุ่นต้นแบบ v1.0 MVP</p>
+    <p>ข้อมูลยาเป็นตัวอย่างเพื่อการศึกษา ต้องตรวจสอบกับแพทย์หรือเภสัชกรก่อนใช้งานจริง</p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
