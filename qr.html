@@ -10,6 +10,7 @@
   #sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
   .tag{border:2px dashed #000;border-radius:12px;padding:16px;break-inside:avoid}
   .code{width:200px;margin:12px auto}
+  .tag>div{overflow-wrap:anywhere}
   .code img,.code canvas{max-width:100%}
   @media print{.tools{display:none}#sheet{grid-template-columns:1fr 1fr}}
 </style>
@@ -19,7 +20,8 @@
   <a href="index.html">← กลับหน้าหลัก</a>
   <button onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
 </div>
-<h1>ซองยาจำลอง (เพื่อการสาธิตเท่านั้น)</h1>
+<h1>แผ่น QR สำหรับสาธิต</h1>
+<p>ซองยาจำลองเพื่อการสาธิตเท่านั้น</p>
 <p id="msg" role="status">กำลังสร้าง QR…</p>
 <div id="sheet"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -34,7 +36,9 @@ async function init(){
     const list = (await res.json()).medicines;
     let custom = [];
     try { custom = JSON.parse(localStorage.getItem("medCustom")) || []; } catch(e){}
-    list.concat(custom).forEach(m => {
+    /* แผ่นแรก: QR เปิดเว็บ (ติดหน้าบูธ) ตามด้วย QR ของยาแต่ละชนิด */
+    const site = {name: "สแกนเพื่อเปิดเว็บ (เปิดด้วย Chrome หรือ Safari)", qr: new URL("./", location.href).href};
+    [site].concat(list, custom).forEach(m => {
       const tag = document.createElement("div");
       tag.className = "tag";
       const name = document.createElement("b");

@@ -45,6 +45,7 @@ function showMedicine(id){
   const m = MEDICINES.find(x => x.id === id);
   if(!m) return;
   stopSpeak();
+  showTab("scan");
   current = m;
   $("scanText").textContent = "✔ พบ: " + m.name;
   $("result").innerHTML = `
@@ -382,7 +383,7 @@ document.addEventListener("click", e => {
   const take = e.target.closest("[data-take]"), undo = e.target.closest("[data-undo]");
   if(take){
     const m = MEDICINES.find(x => x.id === take.dataset.take);
-    if(m && recordDose(m)) $("doseMsg").scrollIntoView({block:"center"});
+    if(m) recordDose(m);
   }
   if(undo && confirm("ลบบันทึกล่าสุด? ลบเฉพาะเมื่อกดผิดและไม่ได้กินยาจริง")){
     const list = getLog().sort((a,b) => a.t - b.t);
@@ -501,6 +502,27 @@ $("btnHelpSpeak").onclick = () => {
   speechSynthesis.speak(u);
 };
 $("btnHelpStop").onclick = stopSpeak;
+
+/* ----- แท็บด้านล่าง ----- */
+function showTab(name){
+  const now = document.querySelector('.tabs [aria-current="page"]').dataset.tab;
+  if(now === name) return;
+  if(now === "scan"){
+    clearTimeout(scanTimer);
+    $("scanner").classList.remove("scanning");
+    if($("btnCamera").getAttribute("aria-pressed") === "true"){ stopCamera(); $("btnRescan").hidden = false; }
+  }
+  stopSpeak();
+  ["scan","log","help"].forEach(t => $("tab-" + t).hidden = t !== name);
+  document.querySelectorAll(".tabs button").forEach(b => {
+    if(b.dataset.tab === name) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+  $("doseMsg").textContent = "";
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+$("doseMsg").onclick = () => $("doseMsg").textContent = "";
 
 /* ----- เริ่มทำงาน ----- */
 async function init(){

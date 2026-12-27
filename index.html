@@ -13,12 +13,6 @@
 <main>
   <h1>💊 ตัวช่วยอ่านข้อมูลยา</h1>
 
-  <div class="sizes" role="group" aria-label="ขนาดตัวอักษร">
-    <button type="button" data-size="0" aria-pressed="true">ก ปกติ</button>
-    <button type="button" data-size="1" aria-pressed="false">ก ใหญ่</button>
-    <button type="button" data-size="2" aria-pressed="false">ก ใหญ่มาก</button>
-  </div>
-
   <div class="segment" role="group" aria-label="เลือกโหมด">
     <button id="btnSenior" aria-pressed="true"><span class="ico" aria-hidden="true">👵</span>โหมดผู้สูงอายุ</button>
     <button id="btnCare" aria-pressed="false"><span class="ico" aria-hidden="true">🧑‍⚕️</span>โหมดผู้ดูแล</button>
@@ -26,25 +20,7 @@
 
   <p class="safety"><span aria-hidden="true">⚠️</span><span>ข้อมูลนี้เป็นต้นแบบเพื่อการศึกษาและอำนวยความสะดวกเบื้องต้น ไม่ใช่การวินิจฉัยหรือคำสั่งจ่ายยาแทนแพทย์/เภสัชกร</span></p>
 
-  <div class="row calls">
-    <a class="call emergency" href="tel:1669">🚑 ฉุกเฉิน 1669</a>
-    <a class="call" id="callCare" href="#" hidden>📞 โทรหาผู้ดูแล</a>
-  </div>
-
-  <details class="panel">
-    <summary>❓ วิธีใช้งาน</summary>
-    <ol>
-      <li>กดสแกนซองยา หรือค้นหาชื่อยา</li>
-      <li>อ่านหรือฟังข้อมูลยา ดูคำเตือนให้ดี</li>
-      <li>กินยาแล้ว ให้กดบันทึก หรือติ๊กในรายการ</li>
-    </ol>
-    <div class="row">
-      <button type="button" id="btnHelpSpeak" class="primary">🔊 ฟังวิธีใช้</button>
-      <button type="button" id="btnHelpStop" class="stop">⏹ หยุด</button>
-    </div>
-    <p id="helpMsg" role="status"></p>
-  </details>
-
+  <div id="tab-scan">
   <h2>📷 สแกนซองยา</h2>
   <div id="modeScan" class="segment" role="group" aria-label="เลือกวิธีสแกน">
     <button id="btnDemo" aria-pressed="true"><span class="ico" aria-hidden="true">🧪</span>จำลอง (Demo)</button>
@@ -85,16 +61,48 @@
     <p id="voiceMsg" role="status"></p>
   </section>
 
+  </div>
+
+  <div id="tab-log" hidden>
   <h2>🕒 บันทึกยาตามอาการล่าสุด</h2>
   <p class="note">ก่อนกินยาแก้ปวด/ลดไข้ ดูเวลาที่กินครั้งก่อน ระบบรู้เฉพาะที่กดบันทึกในเครื่องนี้</p>
   <div id="doseLog"></div>
-  <p id="doseMsg" role="status" class="note"></p>
 
   <h2>✅ กินยาวันนี้</h2>
   <p id="today"></p>
   <div id="checklist" class="stack"></div>
   <p id="progress" role="status"></p>
   <button id="btnReset" class="caregiver-only stop">ล้างเครื่องหมายของวันนี้</button>
+
+  </div>
+
+  <div id="tab-help" hidden>
+  <h2>🆘 ช่วยเหลือ</h2>
+  <div class="row calls">
+    <a class="call emergency" href="tel:1669">🚑 ฉุกเฉิน 1669</a>
+    <a class="call" id="callCare" href="#" hidden>📞 โทรหาผู้ดูแล</a>
+  </div>
+
+  <details class="panel">
+    <summary>❓ วิธีใช้งาน</summary>
+    <ol>
+      <li>กดสแกนซองยา หรือค้นหาชื่อยา</li>
+      <li>อ่านหรือฟังข้อมูลยา ดูคำเตือนให้ดี</li>
+      <li>กินยาแล้ว ให้กดบันทึก หรือติ๊กในรายการ</li>
+    </ol>
+    <div class="row">
+      <button type="button" id="btnHelpSpeak" class="primary">🔊 ฟังวิธีใช้</button>
+      <button type="button" id="btnHelpStop" class="stop">⏹ หยุด</button>
+    </div>
+    <p id="helpMsg" role="status"></p>
+  </details>
+
+  <h2>🔠 ขนาดตัวอักษร</h2>
+  <div class="sizes" role="group" aria-label="ขนาดตัวอักษร">
+    <button type="button" data-size="0" aria-pressed="true">ก ปกติ</button>
+    <button type="button" data-size="1" aria-pressed="false">ก ใหญ่</button>
+    <button type="button" data-size="2" aria-pressed="false">ก ใหญ่มาก</button>
+  </div>
 
   <section class="caregiver-only">
     <h2>📞 เบอร์ผู้ดูแล</h2>
@@ -132,16 +140,25 @@
         <div class="stack"><button type="submit" class="primary">บันทึกยาใหม่</button></div>
       </form>
     </details>
-    <p class="note"><a href="qr.html">🖨️ เปิดแผ่น QR สำหรับพิมพ์</a></p>
+    <div class="stack" style="margin-bottom:var(--gap)"><a class="call" href="qr.html">🖨️ แผ่น QR สำหรับพิมพ์</a></div>
     <button id="btnDefaults" class="stop">รีเซ็ตรายการยาเป็นค่าเริ่มต้น</button>
   </section>
 
+  </div>
+
   <footer>
     <p><b>ตัวช่วยอ่านข้อมูลยาสำหรับผู้สูงอายุด้วยเทคโนโลยีความจริงเสริม (WebAR)</b></p>
-    <p>รุ่นต้นแบบ v1.2 MVP</p>
+    <p>รุ่นต้นแบบ v1.3 MVP</p>
     <p>ข้อมูลยาเป็นตัวอย่างเพื่อการศึกษา ต้องตรวจสอบกับแพทย์หรือเภสัชกรก่อนใช้งานจริง</p>
   </footer>
 </main>
+
+<p id="doseMsg" role="status" class="note toast" title="แตะเพื่อปิด"></p>
+<nav class="tabs" aria-label="เมนูหลัก">
+  <button type="button" data-tab="scan" aria-current="page"><span aria-hidden="true">📷</span>สแกนยา</button>
+  <button type="button" data-tab="log"><span aria-hidden="true">✅</span>กินยาวันนี้</button>
+  <button type="button" data-tab="help"><span aria-hidden="true">🆘</span>ช่วยเหลือ</button>
+</nav>
 
 <script src="app.js"></script>
 </body>
