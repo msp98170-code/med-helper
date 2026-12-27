@@ -474,6 +474,34 @@ $("autoRead").onchange = e => {
 };
 setSize(store.get("medSize"));
 
+/* ----- เบอร์ผู้ดูแล ----- */
+function showPhone(){
+  const n = store.get("medPhone") || "";
+  $("phone").value = n;
+  $("callCare").hidden = !n;
+  $("callCare").href = n ? "tel:" + n : "#";
+}
+$("phoneForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = $("phone").value.replace(/[\s-]/g, "");
+  if(n && !/^\+?\d{9,14}$/.test(n)){ $("phoneMsg").textContent = "เบอร์ไม่ถูกต้อง ตรวจอีกครั้ง"; return; }
+  if(!store.set("medPhone", n)){ $("phoneMsg").textContent = "เครื่องนี้บันทึกไม่ได้"; return; }
+  $("phoneMsg").textContent = n ? "✔ บันทึกแล้ว" : "✔ ลบเบอร์แล้ว";
+  showPhone();
+});
+showPhone();
+
+/* ----- ฟังวิธีใช้ ----- */
+$("btnHelpSpeak").onclick = () => {
+  if(!canSpeak){ $("helpMsg").textContent = "เครื่องนี้อ่านออกเสียงไม่ได้"; return; }
+  stopSpeak();
+  const u = new SpeechSynthesisUtterance("วิธีใช้งาน. หนึ่ง กดสแกนซองยา หรือค้นหาชื่อยา. สอง อ่านหรือฟังข้อมูลยา ดูคำเตือนให้ดี. สาม กินยาแล้ว ให้กดบันทึก หรือติ๊กในรายการ");
+  u.lang = "th-TH";
+  u.rate = rate;
+  speechSynthesis.speak(u);
+};
+$("btnHelpStop").onclick = stopSpeak;
+
 /* ----- เริ่มทำงาน ----- */
 async function init(){
   setMode(store.get("medMode") || "senior");

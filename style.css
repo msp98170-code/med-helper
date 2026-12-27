@@ -67,6 +67,13 @@
   body.senior .caregiver-only{display:none}
   [hidden]{display:none!important}
 
+  /* ปุ่มโทร */
+  .call{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:10px;border-radius:14px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font-weight:700;line-height:1.4;text-decoration:none;box-shadow:var(--shadow)}
+  .call.emergency{background:var(--red);border-color:var(--red);color:#fff}
+  .calls{margin-top:var(--gap)}
+  .calls .call:only-child,.calls:has(#callCare[hidden]) .emergency{grid-column:1/-1}
+  ol{padding-left:1.4em;margin:8px 0 14px}
+
   /* ปุ่มปรับขนาดตัวอักษร */
   .sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:var(--gap)}
   .sizes button{padding:6px 2px;font-size:var(--fs-small)}

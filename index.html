@@ -26,6 +26,25 @@
 
   <p class="safety"><span aria-hidden="true">⚠️</span><span>ข้อมูลนี้เป็นต้นแบบเพื่อการศึกษาและอำนวยความสะดวกเบื้องต้น ไม่ใช่การวินิจฉัยหรือคำสั่งจ่ายยาแทนแพทย์/เภสัชกร</span></p>
 
+  <div class="row calls">
+    <a class="call emergency" href="tel:1669">🚑 ฉุกเฉิน 1669</a>
+    <a class="call" id="callCare" href="#" hidden>📞 โทรหาผู้ดูแล</a>
+  </div>
+
+  <details class="panel">
+    <summary>❓ วิธีใช้งาน</summary>
+    <ol>
+      <li>กดสแกนซองยา หรือค้นหาชื่อยา</li>
+      <li>อ่านหรือฟังข้อมูลยา ดูคำเตือนให้ดี</li>
+      <li>กินยาแล้ว ให้กดบันทึก หรือติ๊กในรายการ</li>
+    </ol>
+    <div class="row">
+      <button type="button" id="btnHelpSpeak" class="primary">🔊 ฟังวิธีใช้</button>
+      <button type="button" id="btnHelpStop" class="stop">⏹ หยุด</button>
+    </div>
+    <p id="helpMsg" role="status"></p>
+  </details>
+
   <h2>📷 สแกนซองยา</h2>
   <div id="modeScan" class="segment" role="group" aria-label="เลือกวิธีสแกน">
     <button id="btnDemo" aria-pressed="true"><span class="ico" aria-hidden="true">🧪</span>จำลอง (Demo)</button>
@@ -78,6 +97,13 @@
   <button id="btnReset" class="caregiver-only stop">ล้างเครื่องหมายของวันนี้</button>
 
   <section class="caregiver-only">
+    <h2>📞 เบอร์ผู้ดูแล</h2>
+    <form id="phoneForm" class="panel" novalidate>
+      <label class="field" for="phone" style="margin-top:0">เบอร์โทร (เก็บในเครื่องนี้เท่านั้น)</label>
+      <input type="text" id="phone" inputmode="tel" maxlength="15" autocomplete="off">
+      <p id="phoneMsg" role="status"></p>
+      <div class="stack"><button type="submit" class="primary">บันทึกเบอร์</button></div>
+    </form>
     <h2>➕ เพิ่มรายการยาใหม่ (ผู้ดูแล)</h2>
     <details class="panel">
       <summary>เปิดแบบฟอร์มเพิ่มยา</summary>
@@ -112,7 +138,7 @@
 
   <footer>
     <p><b>ตัวช่วยอ่านข้อมูลยาสำหรับผู้สูงอายุด้วยเทคโนโลยีความจริงเสริม (WebAR)</b></p>
-    <p>รุ่นต้นแบบ v1.1 MVP</p>
+    <p>รุ่นต้นแบบ v1.2 MVP</p>
     <p>ข้อมูลยาเป็นตัวอย่างเพื่อการศึกษา ต้องตรวจสอบกับแพทย์หรือเภสัชกรก่อนใช้งานจริง</p>
   </footer>
 </main>
