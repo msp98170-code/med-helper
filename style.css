@@ -66,6 +66,17 @@
 
   body.senior .caregiver-only{display:none}
   [hidden]{display:none!important}
+
+  /* ปุ่มปรับขนาดตัวอักษร */
+  .sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:var(--gap)}
+  .sizes button{padding:6px 2px;font-size:var(--fs-small)}
+  .sizes button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  :root[data-size="1"]{--fs-small:20px;--fs-body:21px;--fs-lead:22px;--fs-h2:24px;--fs-h1:27px}
+  :root[data-size="2"]{--fs-small:22px;--fs-body:23px;--fs-lead:24px;--fs-h2:26px;--fs-h1:29px}
+  /* ตัวอักษรใหญ่: ช่วงเวลาเรียง 2x2 และปุ่มคู่เรียงบนล่าง กันข้อความล้น */
+  :root[data-size="1"] .times,:root[data-size="2"] .times{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root[data-size="2"] .row{grid-template-columns:minmax(0,1fr)}
+  .opt.auto{margin:var(--gap) 0;font-weight:600}
   @media (prefers-reduced-motion:reduce){#scanner.scanning::after{animation:none;top:50%}.ar-card{animation:none}}
   /* จอแคบ: ลดขอบเพื่อให้ 4 ช่องเวลาไม่ล้น */
   @media (max-width:389px){:root{--pad:16px}main{padding-left:10px;padding-right:10px}}
