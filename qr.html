@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผ่น QR ซองยาจำลอง</title>
+<style>
+  body{font-family:"Noto Sans Thai",Tahoma,sans-serif;font-size:18px;margin:0;padding:16px;text-align:center;color:#000;background:#fff}
+  button,a{font:inherit;display:inline-block;min-height:52px;padding:10px 20px;margin:4px;border:2px solid #0a4f96;border-radius:12px;background:#fff;color:#0a4f96;text-decoration:none;box-sizing:border-box}
+  #sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+  .tag{border:2px dashed #000;border-radius:12px;padding:16px;break-inside:avoid}
+  .code{width:200px;margin:12px auto}
+  .code img,.code canvas{max-width:100%}
+  @media print{.tools{display:none}#sheet{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="index.html">← กลับหน้าหลัก</a>
+  <button onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+</div>
+<h1>ซองยาจำลอง (เพื่อการสาธิตเท่านั้น)</h1>
+<p id="msg" role="status">กำลังสร้าง QR…</p>
+<div id="sheet"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+"use strict";
+async function init(){
+  const msg = document.getElementById("msg");
+  try {
+    if(!window.QRCode) throw new Error("lib");
+    let res = await fetch("data/medications.json");
+    if(!res.ok) res = await fetch("medications.json");
+    const list = (await res.json()).medicines;
+    let custom = [];
+    try { custom = JSON.parse(localStorage.getItem("medCustom")) || []; } catch(e){}
+    list.concat(custom).forEach(m => {
+      const tag = document.createElement("div");
+      tag.className = "tag";
+      const name = document.createElement("b");
+      name.textContent = m.name;
+      const code = document.createElement("div");
+      code.className = "code";
+      const text = document.createElement("div");
+      text.textContent = m.qr;
+      tag.append(name, code, text);
+      document.getElementById("sheet").append(tag);
+      new QRCode(code, {text: m.qr, width: 200, height: 200});
+    });
+    msg.textContent = "";
+  } catch(e){
+    msg.textContent = "สร้าง QR ไม่ได้ ตรวจอินเทอร์เน็ตแล้วรีเฟรชหน้านี้";
+  }
+}
+init();
+</script>
+</body>
+</html>

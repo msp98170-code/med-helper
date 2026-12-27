@@ -63,6 +63,8 @@ function showMedicine(id){
     </article>`;
   $("voice").hidden = false;
   $("result").scrollIntoView({block:"start"});
+  /* บางเบราว์เซอร์ (เช่น iPhone) อาจไม่ยอมอ่านเอง ปุ่ม "ฟังเสียงอ่าน" ยังใช้ได้ */
+  if($("autoRead").checked) speak();
 }
 
 function mockScan(id){
@@ -456,6 +458,21 @@ setInterval(renderDoseLog, 60000); // อัปเดตสถานะเวล
      MEDICINES.forEach(m => document.querySelector(`[mindar-image-target="targetIndex: ${m.targetIndex}"]`)
        .addEventListener("targetFound", () => showMedicine(m.id)));
 */
+
+/* ----- ขนาดตัวอักษร และอ่านอัตโนมัติ ----- */
+function setSize(n){
+  const size = ["0","1","2"].includes(n) ? n : "0";
+  document.documentElement.dataset.size = size;
+  document.querySelectorAll("[data-size]").forEach(b => { if(b.tagName === "BUTTON") b.setAttribute("aria-pressed", b.dataset.size === size); });
+  store.set("medSize", size);
+}
+document.querySelectorAll("button[data-size]").forEach(b => b.onclick = () => setSize(b.dataset.size));
+$("autoRead").checked = store.get("medAutoRead") !== "off";
+$("autoRead").onchange = e => {
+  store.set("medAutoRead", e.target.checked ? "on" : "off");
+  if(!e.target.checked) stopSpeak();
+};
+setSize(store.get("medSize"));
 
 /* ----- เริ่มทำงาน ----- */
 async function init(){

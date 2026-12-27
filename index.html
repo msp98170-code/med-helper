@@ -13,6 +13,12 @@
 <main>
   <h1>💊 ตัวช่วยอ่านข้อมูลยา</h1>
 
+  <div class="sizes" role="group" aria-label="ขนาดตัวอักษร">
+    <button type="button" data-size="0" aria-pressed="true">ก ปกติ</button>
+    <button type="button" data-size="1" aria-pressed="false">ก ใหญ่</button>
+    <button type="button" data-size="2" aria-pressed="false">ก ใหญ่มาก</button>
+  </div>
+
   <div class="segment" role="group" aria-label="เลือกโหมด">
     <button id="btnSenior" aria-pressed="true"><span class="ico" aria-hidden="true">👵</span>โหมดผู้สูงอายุ</button>
     <button id="btnCare" aria-pressed="false"><span class="ico" aria-hidden="true">🧑‍⚕️</span>โหมดผู้ดูแล</button>
@@ -43,6 +49,8 @@
     <div id="searchResults" class="stack" style="margin-top:12px"></div>
   </div>
   <p id="dataError" class="alert" role="alert"></p>
+
+  <label class="opt auto"><input type="checkbox" id="autoRead" checked>อ่านเสียงอัตโนมัติหลังสแกน</label>
 
   <section id="result" aria-live="polite"></section>
 
@@ -98,12 +106,13 @@
         <div class="stack"><button type="submit" class="primary">บันทึกยาใหม่</button></div>
       </form>
     </details>
+    <p class="note"><a href="qr.html">🖨️ เปิดแผ่น QR สำหรับพิมพ์</a></p>
     <button id="btnDefaults" class="stop">รีเซ็ตรายการยาเป็นค่าเริ่มต้น</button>
   </section>
 
   <footer>
     <p><b>ตัวช่วยอ่านข้อมูลยาสำหรับผู้สูงอายุด้วยเทคโนโลยีความจริงเสริม (WebAR)</b></p>
-    <p>รุ่นต้นแบบ v1.0 MVP</p>
+    <p>รุ่นต้นแบบ v1.1 MVP</p>
     <p>ข้อมูลยาเป็นตัวอย่างเพื่อการศึกษา ต้องตรวจสอบกับแพทย์หรือเภสัชกรก่อนใช้งานจริง</p>
   </footer>
 </main>
