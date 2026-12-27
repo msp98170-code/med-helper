@@ -524,6 +524,16 @@ function showTab(name){
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 $("doseMsg").onclick = () => $("doseMsg").textContent = "";
 
+/* ----- ปุ่มเปิดใน Chrome (เฉพาะ Android) -----
+   เบราว์เซอร์ในแอปบางตัวอ่านออกเสียงไม่ได้ จึงให้ผู้ใช้ย้ายไปเปิดใน Chrome */
+if(/Android/i.test(navigator.userAgent) && location.protocol === "https:"){
+  const url = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";
+  document.querySelectorAll(".openChrome").forEach(box => {
+    box.hidden = false;
+    box.querySelector("a").href = url;
+  });
+}
+
 /* ----- เริ่มทำงาน ----- */
 async function init(){
   setMode(store.get("medMode") || "senior");
